@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-18T13:46:35+00:00",
+  "cost": 0.001,
+  "hypothesis": "Enter a long position in USO at the open of the next trading day when the CBOE Volatility Index (^VIX) closes up ≥ 2% and the US Dollar Index (DX‑Y.NYB) closes down ≥ 0.15% versus the prior close; exit when USO closes ≥ 1.0% above the entry‑day’s close or after three trading days, whichever occurs first.",
+  "sources": [
+    {
+      "title": "FX Focus - MUFG Research",
+      "url": "https://www.mufgresearch.com/fx/fx-focus-boe-review-mpc-divisions-curtail-market-moves"
+    },
+    {
+      "title": "Graham Capital on Macro Investing, AI, and Market Volatility｜Goldman Sachs: Great Investors — BigGo Finance",
+      "url": "https://finance.biggo.com/podcast/37bfcbce4b813e92"
+    },
+    {
+      "title": "Macro Insights: Seeking Alpha Analysts Share Their Outlook For 2027 | Seeking Alpha",
+      "url": "https://seekingalpha.com/article/4978704-macro-insights-seeking-alpha-analysts-share-their-outlook-for-2027"
+    },
+    {
+      "title": "Is the Options Market Predicting a Spike in HBT Financial Stock? — TradingView News",
+      "url": "https://www.tradingview.com/news/zacks:2d3cfd682094b:0-is-the-options-market-predicting-a-spike-in-hbt-financial-stock"
+    }
+  ],
+  "result": null,
+  "explanation": "The agent could not get a working backtest after 3 attempts.",
+  "code": "",
+  "equity": null,
+  "robustness": null,
+  "reviewer_caught": [
+    "The code does not subtract the 0.1 % round‑trip trading cost on each entry, and it does not align the SPY benchmarks to the strategy’s actual holding period (it uses the full SPY series instead of restricting to days when the strategy is invested). These omissions will cause the strategy’s returns, Sharpe ratio, and the SPY comparisons to be incorrect. To fix, after computing the strategy’s daily returns, subtract 0.001 on each day where a new position is opened (i.e., where position diff equals +1), and compute spy_same_days_return by compounding SPY returns only on those days, while spy_random_days_return should use the mean daily SPY return over the full period raised to the number of days the strategy was invested."
+  ]
+}
